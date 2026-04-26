@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="de"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CleanMap Berlin - Bezirks-Ranking</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary": "#690001",
+                        "on-surface-variant": "#c2c7d0",
+                        "surface-tint": "#a0cafc",
+                        "primary-fixed": "#d1e4ff",
+                        "inverse-on-surface": "#203243",
+                        "surface-container-lowest": "#000f1e",
+                        "on-primary-fixed": "#001d35",
+                        "on-surface": "#d1e4fb",
+                        "surface-container-highest": "#243648",
+                        "on-error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#4ae183",
+                        "error": "#ffb4ab",
+                        "surface-container-low": "#091d2e",
+                        "surface-dim": "#021525",
+                        "primary": "#a0cafc",
+                        "error-container": "#93000a",
+                        "on-tertiary-fixed": "#410000",
+                        "secondary-container": "#06bb63",
+                        "on-secondary": "#003919",
+                        "on-background": "#d1e4fb",
+                        "on-tertiary-fixed-variant": "#910807",
+                        "primary-fixed-dim": "#a0cafc",
+                        "tertiary-container": "#98100b",
+                        "primary-container": "#1f4e79",
+                        "surface": "#021525",
+                        "on-error": "#690005",
+                        "surface-container-high": "#192b3d",
+                        "on-secondary-fixed-variant": "#005228",
+                        "on-tertiary-container": "#ffa497",
+                        "tertiary": "#ffb4a9",
+                        "outline-variant": "#42474f",
+                        "surface-bright": "#293b4d",
+                        "secondary": "#4ae183",
+                        "surface-container": "#0e2132",
+                        "secondary-fixed": "#6bfe9c",
+                        "background": "#021525",
+                        "inverse-primary": "#35618d",
+                        "on-secondary-fixed": "#00210c",
+                        "inverse-surface": "#d1e4fb",
+                        "on-primary-fixed-variant": "#184974",
+                        "tertiary-fixed": "#ffdad5",
+                        "on-secondary-container": "#00431f",
+                        "on-primary-container": "#95bff1",
+                        "on-primary": "#003257",
+                        "outline": "#8c9199",
+                        "tertiary-fixed-dim": "#ffb4a9",
+                        "surface-variant": "#243648"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "4px",
+                        "xs": "4px",
+                        "gutter": "16px",
+                        "sm": "8px",
+                        "lg": "24px",
+                        "md": "16px",
+                        "margin": "20px",
+                        "xl": "32px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Public Sans"],
+                        "button": ["Public Sans"],
+                        "body-md": ["Public Sans"],
+                        "label-caps": ["Public Sans"],
+                        "h2": ["Public Sans"],
+                        "h1": ["Public Sans"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "button": ["16px", {"lineHeight": "20px", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                        "h2": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "h1": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Public Sans', sans-serif; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="bg-slate-950 font-public-sans font-bold tracking-tight docked full-width top-0 border-b border-slate-800 flat no shadows flex justify-between items-center w-full px-5 h-16 sticky z-50">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-emerald-500" style="font-variation-settings: 'FILL' 1;">location_city</span>
+<span class="text-lg font-black text-slate-50">CleanMap Berlin</span>
+</div>
+<button class="text-slate-400 hover:bg-slate-900 transition-colors active:opacity-80 p-2 rounded-full">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</header>
+<main class="px-margin py-lg max-w-4xl mx-auto space-y-xl">
+<!-- Header Section -->
+<section class="space-y-sm">
+<h1 class="font-h1 text-h1 text-on-background">Bezirks-Ranking · April 2026</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Sauberkeitsindex basierend auf gelösten Meldungen und Bürgerbeteiligung.</p>
+</section>
+<!-- Ranking List (Bento-style Cards) -->
+<div class="grid grid-cols-1 gap-md">
+<!-- Rank 1: Pankow (Excellent) -->
+<div class="bg-surface-variant rounded-xl p-gutter border border-outline-variant flex flex-col md:flex-row md:items-center justify-between gap-md relative overflow-hidden">
+<div class="absolute top-0 left-0 w-2 h-full bg-secondary-container"></div>
+<div class="flex items-center gap-md z-10 pl-sm">
+<div class="w-12 h-12 rounded-full bg-surface flex items-center justify-center font-h2 text-h2 text-secondary font-bold shrink-0">1</div>
+<div>
+<h2 class="font-button text-button text-on-surface">Pankow</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">24 Offene Meldungen</p>
+</div>
+</div>
+<div class="flex-1 max-w-sm w-full z-10">
+<div class="flex justify-between items-end mb-xs">
+<span class="font-label-caps text-label-caps text-secondary uppercase">Sauberkeitsindex</span>
+<div class="flex items-center gap-1">
+<span class="font-button text-button text-secondary">81/100</span>
+<span class="material-symbols-outlined text-secondary text-sm">trending_up</span>
+</div>
+</div>
+<div class="h-2 w-full bg-surface rounded-full overflow-hidden">
+<div class="h-full bg-secondary-container rounded-full" style="width: 81%"></div>
+</div>
+</div>
+</div>
+<!-- Rank 2: Mitte (Good) -->
+<div class="bg-surface-container rounded-lg p-gutter border border-outline-variant flex flex-col md:flex-row md:items-center justify-between gap-md">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center font-button text-button text-on-surface shrink-0">2</div>
+<div>
+<h2 class="font-button text-button text-on-surface">Mitte</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">45 Offene Meldungen</p>
+</div>
+</div>
+<div class="flex-1 max-w-sm w-full">
+<div class="flex justify-between items-end mb-xs">
+<div class="flex items-center gap-1">
+<span class="font-button text-button text-primary">76/100</span>
+<span class="material-symbols-outlined text-primary text-sm">trending_up</span>
+</div>
+</div>
+<div class="h-1.5 w-full bg-surface rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 76%"></div>
+</div>
+</div>
+</div>
+<!-- Rank 3: Charlottenburg-Wilmersdorf (Average) -->
+<div class="bg-surface-container rounded-lg p-gutter border border-outline-variant flex flex-col md:flex-row md:items-center justify-between gap-md">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center font-button text-button text-on-surface shrink-0">3</div>
+<div>
+<h2 class="font-button text-button text-on-surface">Charlottenburg-Wilm.</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">58 Offene Meldungen</p>
+</div>
+</div>
+<div class="flex-1 max-w-sm w-full">
+<div class="flex justify-between items-end mb-xs">
+<div class="flex items-center gap-1">
+<span class="font-button text-button text-on-surface-variant">68/100</span>
+<span class="material-symbols-outlined text-on-surface-variant text-sm">trending_flat</span>
+</div>
+</div>
+<div class="h-1.5 w-full bg-surface rounded-full overflow-hidden">
+<div class="h-full bg-outline rounded-full" style="width: 68%"></div>
+</div>
+</div>
+</div>
+<!-- Rank 4: Kreuzberg (Average) -->
+<div class="bg-surface-container rounded-lg p-gutter border border-outline-variant flex flex-col md:flex-row md:items-center justify-between gap-md">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center font-button text-button text-on-surface shrink-0">4</div>
+<div>
+<h2 class="font-button text-button text-on-surface">Friedrichshain-Kreuzberg</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">82 Offene Meldungen</p>
+</div>
+</div>
+<div class="flex-1 max-w-sm w-full">
+<div class="flex justify-between items-end mb-xs">
+<div class="flex items-center gap-1">
+<span class="font-button text-button text-on-surface-variant">55/100</span>
+<span class="material-symbols-outlined text-error text-sm">trending_down</span>
+</div>
+</div>
+<div class="h-1.5 w-full bg-surface rounded-full overflow-hidden">
+<div class="h-full bg-outline rounded-full" style="width: 55%"></div>
+</div>
+</div>
+</div>
+<!-- ... (Intermediate rows omitted for brevity, representing the rest of the 12 districts) ... -->
+<!-- Rank 12: Neukölln (Poor) -->
+<div class="bg-surface-variant rounded-xl p-gutter border border-error-container flex flex-col md:flex-row md:items-center justify-between gap-md relative overflow-hidden mt-md">
+<div class="absolute top-0 left-0 w-2 h-full bg-error"></div>
+<div class="flex items-center gap-md z-10 pl-sm">
+<div class="w-12 h-12 rounded-full bg-surface flex items-center justify-center font-h2 text-h2 text-error font-bold shrink-0">12</div>
+<div>
+<h2 class="font-button text-button text-on-surface">Neukölln</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">143 Offene Meldungen</p>
+</div>
+</div>
+<div class="flex-1 max-w-sm w-full z-10">
+<div class="flex justify-between items-end mb-xs">
+<span class="font-label-caps text-label-caps text-error uppercase">Aktionsbedarf</span>
+<div class="flex items-center gap-1">
+<span class="font-button text-button text-error">34/100</span>
+<span class="material-symbols-outlined text-error text-sm">trending_down</span>
+</div>
+</div>
+<div class="h-2 w-full bg-surface rounded-full overflow-hidden">
+<div class="h-full bg-error rounded-full" style="width: 34%"></div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 w-full z-50 border-t border-slate-800 bg-slate-950/95 backdrop-blur-md flex justify-around items-center h-20 px-2 pb-safe">
+<a href="index.html" class="flex flex-col items-center justify-center text-slate-500 py-1 px-3 hover:text-slate-200 active:scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined">map</span>
+<span class="font-public-sans text-[10px] font-semibold uppercase tracking-wider mt-1">Karte</span>
+</a>
+<a href="bezirke.html" class="flex flex-col items-center justify-center text-emerald-400 bg-emerald-500/10 rounded-lg py-2 px-4 active:scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined text-[36px]">location_city</span>
+<span class="font-public-sans text-[10px] font-semibold uppercase tracking-wider mt-1">Bezirke</span>
+</a>
+<a href="info.html"" class="flex flex-col items-center justify-center text-emerald-400 bg-emerald-500/10 rounded-lg py-2 px-4 active:scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined text-[36px]">add_circle</span>
+<span class="font-public-sans text-[10px] font-semibold uppercase tracking-wider mt-1">Melden</span>
+</a>
+<a href="meldungen.html" class="flex flex-col items-center justify-center text-slate-500 py-1 px-3 hover:text-slate-200 active:scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined">format_list_bulleted</span>
+<span class="font-public-sans text-[10px] font-semibold uppercase tracking-wider mt-1">Meldungen</span>
+</a>
+<a href="#" class="flex flex-col items-center justify-center text-slate-500 py-1 px-3 hover:text-slate-200 active:scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined">person</span>
+<span class="font-public-sans text-[10px] font-semibold uppercase tracking-wider mt-1">Profil</span>
+</a>
+</nav>
+</body></html>

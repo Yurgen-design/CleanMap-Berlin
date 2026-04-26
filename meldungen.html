@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="de"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Meine Meldungen - CleanMap Berlin</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-tertiary": "#690001",
+                        "on-surface-variant": "#c2c7d0",
+                        "surface-tint": "#a0cafc",
+                        "primary-fixed": "#d1e4ff",
+                        "inverse-on-surface": "#203243",
+                        "surface-container-lowest": "#000f1e",
+                        "on-primary-fixed": "#001d35",
+                        "on-surface": "#d1e4fb",
+                        "surface-container-highest": "#243648",
+                        "on-error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#4ae183",
+                        "error": "#ffb4ab",
+                        "surface-container-low": "#091d2e",
+                        "surface-dim": "#021525",
+                        "primary": "#a0cafc",
+                        "error-container": "#93000a",
+                        "on-tertiary-fixed": "#410000",
+                        "secondary-container": "#06bb63",
+                        "on-secondary": "#003919",
+                        "on-background": "#d1e4fb",
+                        "on-tertiary-fixed-variant": "#910807",
+                        "primary-fixed-dim": "#a0cafc",
+                        "tertiary-container": "#98100b",
+                        "primary-container": "#1f4e79",
+                        "surface": "#021525",
+                        "on-error": "#690005",
+                        "surface-container-high": "#192b3d",
+                        "on-secondary-fixed-variant": "#005228",
+                        "on-tertiary-container": "#ffa497",
+                        "tertiary": "#ffb4a9",
+                        "outline-variant": "#42474f",
+                        "surface-bright": "#293b4d",
+                        "secondary": "#4ae183",
+                        "surface-container": "#0e2132",
+                        "secondary-fixed": "#6bfe9c",
+                        "background": "#021525",
+                        "inverse-primary": "#35618d",
+                        "on-secondary-fixed": "#00210c",
+                        "inverse-surface": "#d1e4fb",
+                        "on-primary-fixed-variant": "#184974",
+                        "tertiary-fixed": "#ffdad5",
+                        "on-secondary-container": "#00431f",
+                        "on-primary-container": "#95bff1",
+                        "on-primary": "#003257",
+                        "outline": "#8c9199",
+                        "tertiary-fixed-dim": "#ffb4a9",
+                        "surface-variant": "#243648"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "unit": "4px",
+                        "xs": "4px",
+                        "gutter": "16px",
+                        "sm": "8px",
+                        "lg": "24px",
+                        "md": "16px",
+                        "margin": "20px",
+                        "xl": "32px"
+                    },
+                    fontFamily: {
+                        "body-lg": ["Public Sans"],
+                        "button": ["Public Sans"],
+                        "body-md": ["Public Sans"],
+                        "label-caps": ["Public Sans"],
+                        "h2": ["Public Sans"],
+                        "h1": ["Public Sans"]
+                    },
+                    fontSize: {
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "button": ["16px", { "lineHeight": "20px", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "h2": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "h1": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #021525; color: #d1e4fb; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col pb-safe">
+<!-- TopAppBar -->
+<header class="bg-slate-950 font-public-sans font-bold tracking-tight docked full-width top-0 border-b border-slate-800 flat no shadows flex justify-between items-center w-full px-5 h-16 sticky z-50">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-emerald-500" style="font-variation-settings: 'FILL' 1;">location_city</span>
+<span class="text-lg font-black text-slate-50">CleanMap Berlin</span>
+</div>
+<button class="text-slate-400 hover:bg-slate-900 transition-colors active:opacity-80 p-2 rounded-full">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow w-full max-w-3xl mx-auto px-margin py-lg flex flex-col gap-lg mb-24">
+<!-- Header -->
+<div class="flex items-center justify-between">
+<h1 class="font-h1 text-h1 text-on-surface">Meine Meldungen</h1>
+<span class="bg-surface-container-high text-on-surface-variant font-label-caps text-label-caps px-3 py-1 rounded-full border border-outline-variant">3 Aktiv</span>
+</div>
+<!-- Filter/Tabs -->
+<div class="flex gap-2 overflow-x-auto pb-2 -mx-margin px-margin hide-scrollbar">
+<button class="bg-primary-container text-on-primary-container font-button text-button px-4 py-2 rounded-full whitespace-nowrap">Alle (3)</button>
+<button class="bg-surface-container text-on-surface-variant font-button text-button px-4 py-2 rounded-full whitespace-nowrap border border-outline-variant hover:bg-surface-container-high transition-colors">In Bearbeitung (1)</button>
+<button class="bg-surface-container text-on-surface-variant font-button text-button px-4 py-2 rounded-full whitespace-nowrap border border-outline-variant hover:bg-surface-container-high transition-colors">Gemeldet (1)</button>
+<button class="bg-surface-container text-on-surface-variant font-button text-button px-4 py-2 rounded-full whitespace-nowrap border border-outline-variant hover:bg-surface-container-high transition-colors">Bereinigt (1)</button>
+</div>
+<!-- Reports Feed -->
+<div class="flex flex-col gap-md">
+<!-- Card 1 (Expanded / In Progress) -->
+<article class="bg-surface-container rounded-xl overflow-hidden border border-outline-variant flex flex-col">
+<div class="relative h-48 w-full bg-surface-container-highest">
+<img alt="Pile of cardboard boxes and plastic bags left on the sidewalk next to a brick wall in an urban setting" class="w-full h-full object-cover opacity-80 mix-blend-luminosity" data-alt="Pile of cardboard boxes and plastic bags left on the sidewalk next to a brick wall in an urban setting, dark moody lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCebj9iRuB-Jjaso72o2Yz-dTx-fvcONEAnH_52bUh48dImmvwUXBhODj3dmoHPG6MX9bbfIfPJRNJdLBBp2lfzw5Y0K_L28iVaSZcqVtQggD6_bBHZAFHo4G_-wecHm089fiZ1Y9OCeILvbpT4pSWgvxIRD4WaArhqjdpwHuAclsFNieTOF2lDBMmvMlPKFCJCvqVWCXZdPab9-_A_xY2p-Yrm4_Kj0lDeAaW-y95-Uuw2IyCzPGhAuX8syLSxXJs-HX6a4ycVIMc"/>
+<div class="absolute top-sm right-sm bg-primary-container text-on-primary-container font-label-caps text-label-caps px-3 py-1.5 rounded-full flex items-center gap-1 shadow-sm border border-primary/20 backdrop-blur-md">
+<span class="material-symbols-outlined text-[14px]">pending</span>
+                        In Bearbeitung
+                    </div>
+</div>
+<div class="p-md flex flex-col gap-sm">
+<div class="flex justify-between items-start">
+<div>
+<h2 class="font-h2 text-h2 text-on-surface">Hermannstraße 42</h2>
+<p class="font-body-md text-body-md text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">schedule</span> Vor 2 Stunden
+                            </p>
+</div>
+<div class="bg-surface-container-high p-2 rounded-lg border border-outline-variant">
+<span aria-label="Trash" class="text-2xl" role="img">🗑️</span>
+</div>
+</div>
+<div class="mt-sm pt-sm border-t border-outline-variant">
+<div class="bg-inverse-on-surface rounded-lg p-md flex gap-sm items-start">
+<div class="bg-primary/20 p-1.5 rounded-full mt-0.5">
+<span class="material-symbols-outlined text-primary text-[18px]">support_agent</span>
+</div>
+<div>
+<p class="font-label-caps text-label-caps text-primary mb-1">BSR Kommentar</p>
+<p class="font-body-md text-body-md text-on-surface">"Wird am 28.04 gereinigt. Vielen Dank für den Hinweis!"</p>
+</div>
+</div>
+</div>
+</div>
+</article>
+<!-- Card 2 (Reported) -->
+<article class="bg-surface-container rounded-xl p-md border border-outline-variant flex gap-md items-center">
+<div class="w-16 h-16 rounded-lg bg-surface-container-highest flex-shrink-0 flex items-center justify-center border border-outline-variant/50">
+<span aria-label="Cigarette" class="text-3xl" role="img">🚬</span>
+</div>
+<div class="flex-grow">
+<h2 class="font-h2 text-h2 text-on-surface leading-tight">Karl-Marx-Straße</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Gestern, 14:30</p>
+</div>
+<div class="flex-shrink-0">
+<div class="bg-surface-container-high text-on-surface-variant font-label-caps text-label-caps px-3 py-1.5 rounded-full flex items-center gap-1 border border-outline-variant">
+<span class="material-symbols-outlined text-[14px]">radio_button_unchecked</span>
+                        Gemeldet
+                    </div>
+</div>
+</article>
+<!-- Card 3 (Resolved) -->
+<article class="bg-surface-container rounded-xl p-md border border-secondary-container/30 flex gap-md items-center relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-secondary-container"></div>
+<div class="w-16 h-16 rounded-lg bg-surface-container-highest flex-shrink-0 flex items-center justify-center border border-outline-variant/50">
+<span aria-label="Chair" class="text-3xl" role="img">🪑</span>
+</div>
+<div class="flex-grow">
+<h2 class="font-h2 text-h2 text-on-surface leading-tight opacity-70 line-through">Sonnenallee</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">20. Apr, 09:15</p>
+</div>
+<div class="flex-shrink-0">
+<div class="bg-secondary-container/20 text-secondary font-label-caps text-label-caps px-3 py-1.5 rounded-full flex items-center gap-1 border border-secondary-container/50">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                        Bereinigt
+                    </div>
+</div>
+</article>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 w-full z-50 border-t border-slate-800 bg-slate-950/95 backdrop-blur-md flex justify-around items-center h-20 px-2 pb-safe">
+<a href="index.html" class="flex flex-col items-center justify-center text-slate-500 py-1 px-3 hover:text-slate-200 active:scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined">map</span>
+<span class="font-public-sans text-[10px] font-semibold uppercase tracking-wider mt-1">Karte</span>
+</a>
+<a href="bezirke.html" class="flex flex-col items-center justify-center text-slate-500 py-1 px-3 hover:text-slate-200 active:scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined">location_city</span>
+<span class="font-public-sans text-[10px] font-semibold uppercase tracking-wider mt-1">Bezirke</span>
+</a>
+<a href="info.html" class="flex flex-col items-center justify-center text-emerald-400 bg-emerald-500/10 rounded-lg py-2 px-4 active:scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined text-[36px]">add_circle</span>
+<span class="font-public-sans text-[10px] font-semibold uppercase tracking-wider mt-1">Melden</span>
+</a>
+<a href="meldungen.html" class="flex flex-col items-center justify-center text-emerald-400 bg-emerald-500/10 rounded-lg py-2 px-4 active:scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined text-[36px]">format_list_bulleted</span>
+<span class="font-public-sans text-[10px] font-semibold uppercase tracking-wider mt-1">Meldungen</span>
+</a>
+<a href="#" class="flex flex-col items-center justify-center text-slate-500 py-1 px-3 hover:text-slate-200 active:scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined">person</span>
+<span class="font-public-sans text-[10px] font-semibold uppercase tracking-wider mt-1">Profil</span>
+</a>
+</nav>
+</body></html>
